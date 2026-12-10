@@ -29,7 +29,8 @@ Set `VITE_API_URL` in `.env` to your API, for example `http://localhost:8080` wh
 
 ## What is in here
 
-- `src/pages` holds the pages: styles, try-on, stylists, booking, shop, cart, gallery, recommendations, profile and the admin dashboard.
+- `src/pages` holds the pages: discover (swipe), styles, try-on, stylists, booking, shop, cart, gallery, recommendations, profile and the admin dashboard.
 - `src/components/TryOn.jsx` runs the AI preview, the glasses/shades/outfit looks and the 360° view.
+- `src/pages/Discover.jsx` is the swipe deck, and `src/components/TodayLook.jsx` is the daily look card on the "For you" page. Both need the API version that has the `/api/discover` routes.
 - `netlify.toml` holds the build settings, the rule that sends every page route to the React app, and caching headers.
 - `.github/workflows/ci.yml` checks that the site builds on every push.
