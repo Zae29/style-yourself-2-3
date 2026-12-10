@@ -1,0 +1,39 @@
+# Render Blueprint for the whole app: the API and the website run as one service on one address.
+# In Render: New > Blueprint > pick this repo. Values marked sync: false are entered during setup.
+services:
+  - type: web
+    name: style-yourself-2
+    runtime: node
+    # Build the website first (it needs its dev tools), then install the API.
+    buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci --omit=dev
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: REPLICATE_MODEL
+        value: black-forest-labs/flux-kontext-pro
+      - key: STABILITY_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: RUN_WORKER
+        value: "true"
+      - key: AI_JOB_TIMEOUT_MS
+        value: "120000"
